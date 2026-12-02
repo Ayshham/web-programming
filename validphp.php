@@ -1,86 +1,132 @@
+
+<!DOCTYPE html>
 <html>
 <head>
-<title>Registration Form</title>
-<head>
+    <title>Registration Form</title>
+</head>
+
 <body>
-<center>
-<h1>Registration Form</h1>
-<form method="post" action="">
-<label>Full Name</label>
-<input type="text" name="name">
-<br><br>
-<label>Email</label>
-<input type="email" name="Email">
-<br><br>
-<label>Password</label>
-<input type="password" name="Password">
-<br><br>
-<label>Phone Number</label>
-<input type="tel" name="phone">
-<br><br>
-<label>Gender</label>
-<input type="radio" name="gender">
-male
-<input type="radio" name="gender">
-Female
-<br><br>
-<label>Course:</label>
-<select name="course">
-<option>BCA</option>
-<option>Bsc computer science</option>
-<option>MCA</option>
-<option>Msc computer science</option>
-</select>
-<br><br>
-<label>Address</label>
-<br>
-<textarea name="address" row="4" cols="30"></textarea>
-<br><br>
-<input type="checkbox" name="terms">
-i agree to the term and conditions
-<br><br>
-<input type="submit" value="Register">
-<input type="reset" value="clear">
+
+<h2>Registration Form</h2>
+
+<form method="POST">
+
+    Name:
+    <input type="text" name="name">
+    <br><br>
+
+    Age:
+    <input type="number" name="age">
+    <br><br>
+
+    Phone Number:
+    <input type="text" name="phone" maxlength="10">
+    <br><br>
+
+    Email:
+    <input type="text" name="email">
+    <br><br>
+
+    Address:
+    <textarea name="address"></textarea>
+    <br><br>
+
+    Password:
+    <input type="password" name="password">
+    <br><br>
+
+    <input type="submit" name="submit" value="Register">
+
 </form>
+
 <?php
-if(isset($_POST['submit'])){
-$_name=$_POST['name'];
-$_email=$_POST['email'];
-$_password=$_POST['password'];
-$_phonenumber=$_POST['phoneno'];
-if (!preg_match("/^[a-zA-Z ]+$/", $name))
+
+if(isset($_POST['submit']))
 {
-    echo "Enter a valid name";
+    $name = $_POST['name'];
+    $age = $_POST['age'];
+    $phone = $_POST['phone'];
+    $email = $_POST['email'];
+    $address = $_POST['address'];
+    $password = $_POST['password'];
+
+    $errors = [];
+
+    
+    if(empty($name))
+    {
+        $errors[] = "Name is required";
+    }
+    elseif(!preg_match("/^[a-zA-Z ]+$/", $name))
+    {
+        $errors[] = "Invalid name";
+    }
+
+    
+    if(empty($age))
+    {
+        $errors[] = "Age is required";
+    }
+    elseif($age < 1 || $age > 120)
+    {
+        $errors[] = "Invalid age";
+    }
+
+    
+    if(empty($phone))
+    {
+        $errors[] = "Phone number is required";
+    }
+    elseif(!preg_match("/^[0-9]{10}$/", $phone))
+    {
+        $errors[] = "Phone number must contain exactly 10 digits";
+    }
+
+    
+    if(empty($email))
+    {
+        $errors[] = "Email is required";
+    }
+    elseif(!filter_var($email, FILTER_VALIDATE_EMAIL) ||
+           !preg_match("/^[a-zA-Z0-9._%+-]+@gmail\.com$/", $email))
+    {
+        $errors[] = "Please enter a valid Gmail address";
+    }
+
+    
+    if(empty($address))
+    {
+        $errors[] = "Address is required";
+    }
+
+   
+    if(empty($password))
+    {
+        $errors[] = "Password is required";
+    }
+    elseif(strlen($password) < 8)
+    {
+        $errors[] = "Password must contain at least 8 characters";
+    }
+
+    
+    if(!empty($errors))
+    {
+        $message = implode("\n", $errors);
+
+        echo "<script>
+                alert(" . json_encode($message) . ");
+              </script>";
+    }
+    else
+    {
+        echo "<script>
+                alert('Successfully Registered!');
+              </script>";
+    }
 }
-elseif (filter_var($email, FILTER_VALIDATE_EMAIL))
-       {
-        $error = "Invalid Email Address";
-       }
-elseif (!preg_match("/^[0-9]{10}$/", $phoneno))
-  {
-    echo "Enter a valid number";
-  }
-}
+
 ?>
+
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
